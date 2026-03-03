@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <!-- Viewport dioptimalkan untuk kerapian di semua layar -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=yes">
+  <title>The Royal Wedding · Nirman & Elsa</title>
+  <!-- Fonts mewah & profesional -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- AOS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+  <style>
+    /* RESET TOTAL */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #1f1b16;
+      font-family: 'Montserrat', sans-serif;
+      color: #2c241a;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    /* MASTER FRAME - semua konten berada di tengah */
+    .master-frame {
+      max-width: 1200px;
+      width: 100%;
+      background: #faf7f2;
+      border: 20px solid #dac29c;
+      border-radius: 48px 48px 40px 40px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 0 2px #ba9f7b inset, 0 0 0 5px #f3ecd9 inset;
+      padding: 24px 24px 16px 24px;
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .inner-frame {
+      border: 2px solid #c7af87;
+      border-radius: 32px 32px 28px 28px;
+      padding: 32px 20px 20px;
+      background: rgba(255, 252, 245, 0.7);
+      backdrop-filter: blur(2px);
+      box-shadow: inset 0 0 30px #eadbc0;
+      display: flex;
+      flex-direction: column;
+      align-items: center; /* SEMUA KONTEN DALAM INNER-FRAME RATA TENGAH */
+      width: 100%;
+    }
+
+    /* Ornamen sudut */
+    .corner-decoration {
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      right: 20px;
+      height: 24px;
+      background: linear-gradient(90deg, transparent, #e6d3b5, #dabd8c, #e6d3b5, transparent);
+      border-radius: 40px;
+      filter: drop-shadow(0 4px 6px #aa8f64);
+    }
+
+    /* TIPOGRAFI - semua teks rata tengah */
+    h1, h2, h3, p {
+      text-align: center;
+      width: 100%;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #3f2f1b;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 28px;
+      display: inline-block; /* agar dekorasi membungkus */
+    }
+
+    /* Dekorasi judul */
+    h2:before, h2:after {
+      content: "✧";
+      font-size: 1.6rem;
+      color: #b19263;
+      margin: 0 12px;
+      opacity: 0.7;
+      font-weight: 300;
+      display: inline-block;
+    }
+
+    p {
+      font-weight: 300;
+      font-size: 1.1rem;
+      color: #2d241b;
+      max-width: 700px;
+      margin: 12px auto;
+      padding: 0 12px;
+    }
+
+    /* Tombol gold selalu di tengah */
+    .btn-gold {
+      background: linear-gradient(145deg, #c9a86c, #a8854a);
+      border: none;
+      padding: 16px 44px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #231f18;
+      border-radius: 60px;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 12px 20px -10px #6b4f2e, 0 4px 0 0 #594527 inset, 0 -3px 0 0 #eedbbb inset;
+      transition: 0.2s;
+      border: 1px solid #efdbb0;
+      display: inline-block;
+      margin: 20px auto;
+    }
+
+    /* OPENING - juga rata tengah sempurna */
+    .opening {
+      position: fixed;
+      inset: 0;
+      background: #1d1812;
+      z-index: 10000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .opening-card {
+      background: #fcf5e8;
+      border: 12px double #c8a97e;
+      border-radius: 120px 120px 60px 60px;
+      padding: 50px 30px;
+      max-width: 700px;
+      width: 95%;
+      text-align: center;
+      box-shadow: 0 40px 70px #00000055;
+      margin: 0 auto;
+    }
+
+    .opening-card h2 {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+    }
+    .opening-card h1 {
+      font-size: 2.8rem;
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+      background: linear-gradient(135deg, #251f17cc, #2d261dcc), url('4.jpeg') center/cover no-repeat;
+      border-radius: 40px 40px 30px 30px;
+      padding: 80px 20px;
+      margin-bottom: 20px;
+      border: 2px solid #eedbba;
+      box-shadow: inset 0 0 40px #ab8d5a;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-text {
+      color: #fff8ed;
+      text-shadow: 2px 2px 6px #1f170e;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      color: #ffeed3;
+    }
+
+    /* PROFILE CARDS - flex dengan gap dan center */
+    .profile-pair {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: 30px;
+      margin: 40px 0;
+      width: 100%;
+    }
+
+    .profile-card {
+      flex: 0 1 300px;
+      max-width: 340px;
+      background: #fffcf4;
+      border: 3px solid #ebd7b6;
+      border-radius: 60px 60px 40px 40px;
+      padding: 30px 15px 25px;
+      box-shadow: 0 20px 35px #bd9f7650, 0 0 0 6px #f1e5d2 inset;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0 5px;
+    }
+
+    .profile-card img {
+      width: 180px;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 60px 60px 30px 30px;
+      border: 5px solid #e7cfab;
+      box-shadow: 0 16px 28px #ab8d64;
+      margin-top: -60px;
+      margin-bottom: 20px;
+    }
+
+    .profile-card h3 {
+      font-size: 2rem;
+      margin: 10px 0 5px;
+    }
+
+    /* PAPER CARD */
+    .paper-card {
+      background: #fffcf2;
+      border: 2px solid #e3cba6;
+      border-radius: 70px 70px 50px 50px;
+      padding: 40px 20px;
+      box-shadow: 0 25px 40px -15px #5f4e35, 0 0 0 8px #efe1cc inset;
+      margin: 30px 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* GALLERY - grid rapi */
+    .grid-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 18px;
+      margin: 30px 0;
+      width: 100%;
+    }
+
+    .grid-gallery img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 50px 50px 30px 30px;
+      border: 4px solid #e6d0ae;
+      box-shadow: 0 16px 28px #b59566;
+      transition: 0.3s;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* MAPS */
+    .map-embed {
+      border-radius: 50px 50px 30px 30px;
+      border: 6px solid #dbbc8b;
+      box-shadow: 0 24px 36px #936f3f55;
+      width: 100%;
+      height: 280px;
+      margin: 20px 0 10px;
+    }
+
+    .location-link {
+      background: #a5834b;
+      color: #1f160c;
+      font-weight: 600;
+      padding: 14px 40px;
+      border-radius: 60px;
+      text-decoration: none;
+      display: inline-block;
+      margin: 20px auto;
+      border: 2px solid #eed4a6;
+      box-shadow: 0 8px 0 #614d2e;
+      transition: 0.15s;
+    }
+
+    /* FOOTER - semua konten rata tengah */
+    .wedding-footer {
+      background: #2c241a;
+      border-radius: 80px 80px 40px 40px;
+      padding: 50px 20px;
+      border: 3px solid #c6a267;
+      margin-top: 30px;
+      text-align: center;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .wedding-footer p {
+      color: #f7e5cc;
+      font-weight: 400;
+      text-shadow: 0 1px 4px #00000050;
+      margin: 10px auto;
+      max-width: 90%;
+    }
+
+    .wedding-footer p:first-child {
+      font-size: 1.9rem;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .wedding-footer p:nth-child(2) {
+      font-size: 2.2rem;
+      font-family: 'Cormorant Garamond', serif;
+      border-top: 2px solid #b4945a;
+      display: inline-block;
+      padding-top: 20px;
+      margin-top: 10px;
+    }
+
+    .wedding-footer p:last-child {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #e6d5b6;
+      margin-top: 20px;
+    }
+
+    /* Tombol musik */
+    #musicToggle {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #b4945a;
+      border: 4px solid #f7e5c2;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      font-size: 32px;
+      color: #271f12;
+      cursor: pointer;
+      box-shadow: 0 15px 30px #231e15;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* RESPONSIVE untuk HP */
+    @media (max-width: 650px) {
+      .master-frame { border-width: 12px; padding: 12px; }
+      .inner-frame { padding: 20px 10px; }
+      h2:before, h2:after { content: "✦"; margin: 0 6px; font-size: 1.3rem; }
+      .profile-card img { width: 150px; height: 200px; margin-top: -50px; }
+      .profile-card { padding: 20px 10px; }
+      .grid-gallery { gap: 12px; }
+      .map-embed { height: 220px; }
+    }
+
+    @media (max-width: 480px) {
+      .profile-card { flex: 1 1 100%; max-width: 300px; }
+    }
+
+    /* gold separator */
+    .gold-separator {
+      width: 200px;
+      max-width: 70%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #b4955c, #e9c792, #b4955c, transparent);
+      margin: 30px auto;
+      border-radius: 4px;
+    }
+
+    /* Semua section dan container ditengahkan */
+    section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Memastikan semua teks dalam hero-text rata tengah */
+    .hero-text p, .hero-text h1, .hero-text div {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- AUDIO -->
+  <audio id="bgMusic" loop> <source src="musik.mp3" type="audio/mpeg"> </audio>
+
+  <!-- OPENING (RATA TENGAH SEMPURNA) -->
+  <div class="opening" id="opening">
+    <div class="opening-card" data-aos="zoom-in" data-aos-duration="1200">
+      <h2>The Wedding</h2>
+      <h1>Nirman ✦ Elsa</h1>
+      <div style="width:100px; height:2px; background:#b4945a; margin:20px auto;"></div>
+      <p style="font-size:1.3rem;">28 . 03 . 2026</p>
+      <p style="margin-top:25px;">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+      <button class="btn-gold" onclick="openInvitation()">BUKA UNDANGAN</button>
+    </div>
+  </div>
+
+  <!-- MASTER FRAME - KONTEN UTAMA RAPI TENGAH -->
+  <div class="master-frame">
+    <div class="inner-frame">
+      <!-- ornamen sudut -->
+      <div class="corner-decoration"></div>
+
+      <!-- HERO SECTION -->
+      <section class="hero-section" data-aos="fade">
+        <div class="hero-text">
+          <p style="font-size:1.4rem; color:#ffeace; font-family: 'Cormorant Garamond';">The Wedding of</p>
+          <h1>Nirman Siringo Ringo</h1>
+          <p style="font-size:2rem; font-family:Cormorant Garamond; color:#e6d2b5;">&</p>
+          <h1>Elsa Faryda Br Sinaga</h1>
+          <div class="gold-separator"></div>
+          <p style="color:#fff1db;">Salam Sejahtera dalam Kasih Tuhan Yesus Kristus. <br> Atas kesetiaan dan penyertaan Tuhan, <br> Ia membuat segala sesuatu indah pada waktunya. <br> “Apa yang telah dipersatukan oleh Tuhan, jangan ada yang memisahkan.” <br> <span style="font-weight:400;">Markus 10:9</span></p>
+        </div>
+      </section>
+
+      <!-- MEMPELAI -->
+      <section data-aos="fade-up">
+        <h2>Pengantin</h2>
+        <div class="profile-pair">
+          <div class="profile-card" data-aos="flip-left">
+            <img src="13.jpeg" alt="Nirman">
+            <h3 style="font-size:2rem;">Nirman Siringo Ringo</h3>
+            <p>Putra dari Bpk. Nimrot Siringo Ringo & Ibu Maniarti Manungkalit</p>
+          </div>
+          <div class="profile-card" data-aos="flip-right">
+            <img src="2.jpeg" alt="Elsa">
+            <h3 style="font-size:2rem;">Elsa Faryda Br Sinaga</h3>
+            <p>Putri dari Bpk. Faber Sinaga & Ibu Netty Br Tumeang</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DETAIL ACARA -->
+      <section data-aos="zoom-in">
+        <div class="paper-card">
+          <h2>Pernikahan Suci</h2>
+          <p style="font-size:1.3rem;"><strong>✧ Upacara Pernikahan ✧</strong><br>Sabtu, 28 Maret 2026<br>Ibadah Pemberkatan 08:00 – 10:30 WIB</p>
+          <p style="font-size:1.3rem;"><strong>✧ Resepsi & Mambayar Adat Nagok ✧</strong><br>11:00 – Selesai</p>
+          <p style="margin-top:30px;"><strong>✧ Alamat Pemberkatan ✧</strong><br> HKBP Parsaoran, Jl. Kutacane, Tanah Karoa, Aceh Tenggara</p></p>
+          <!-- MAPS -->
+          <iframe class="map-embed" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d254831.2993190667!2d97.812027442125!3d3.577403234567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e13463566afb7b9%3A0x3027a76e352be40!2sAceh%20Tenggara%2C%20Aceh!5e0!3m2!1sid!2sid!4v1710999999999" allowfullscreen="" loading="lazy"></iframe>
+
+          <a href="https://maps.app.goo.gl/sSbfh5NuTv8mfZQQ6" target="_blank" class="location-link">📍 PETUNJUK ARAH</a>
+        </div>
+      </section>
+
+      <!-- GALERI FOTO -->
+      <section data-aos="fade-up">
+        <h2>Moment Kami</h2>
+        <div class="grid-gallery">
+          <img src="3.jpeg" alt="prewed">
+          <img src="5.jpeg" alt="prewed">
+          <img src="6.jpeg" alt="prewed">
+          <img src="7.jpeg" alt="prewed">
+          <img src="8.jpeg" alt="prewed">
+          <img src="9.jpeg" alt="prewed">
+          <img src="10.jpeg" alt="prewed">
+          <img src="12.jpeg" alt="prewed">
+        </div>
+      </section>
+
+      <!-- KUTIPAN SUCI -->
+      <section data-aos="fade-up">
+        <div class="paper-card" style="background: #f5ead8;">
+          <h2 style="font-size:2.2rem;">"Demikianlah mereka bukan lagi dua, melainkan satu. Karena itu, apa yang dipersatukan Allah, tidak boleh diceraikan manusia."</h2>
+          <p style="font-size:1.6rem; font-family: Cormorant Garamond;">Matius 19:6</p>
+        </div>
+      </section>
+
+      <!-- FOOTER WEDDING - 3 baris seperti diminta, rapi tengah -->
+      <div class="wedding-footer">
+        <p>Terima kasih atas doa & kehadiran</p>
+        <p>- Nirman & Elsa -</p>
+        <p style="margin-top:30px; font-weight:400;">5725667717 - BCA a.n. Elsa Faryda</p>
+      </div>
+
+    </div> <!-- inner-frame -->
+  </div> <!-- master-frame -->
+
+  <!-- TOMBOL MUSIK -->
+  <button id="musicToggle" onclick="toggleMusic()">🔊</button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+
+    function openInvitation() {
+      document.getElementById('opening').style.display = 'none';
+      const music = document.getElementById('bgMusic');
+      music.play().catch(()=>{});
+    }
+
+    function toggleMusic() {
+      const music = document.getElementById('bgMusic');
+      const btn = document.getElementById('musicToggle');
+      if (music.paused) {
+        music.play();
+        btn.innerHTML = '🔊';
+      } else {
+        music.pause();
+        btn.innerHTML = '🔈';
+      }
+    }
+
+    window.onload = ()=>{
+      document.getElementById('bgMusic').volume = 0.4;
+    };
+  </script>
+</body>
+</html>
